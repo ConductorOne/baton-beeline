@@ -4,7 +4,7 @@
 
 `baton-beeline` is a connector for built using the [Baton SDK](https://github.com/conductorone/baton-sdk).
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
 # Getting Started
 
@@ -46,15 +46,13 @@ docker run --rm -v $(pwd):/out \
   -e BATON_BEELINE_CLIENT_SITE_ID=your-site-id \
   -e BATON_BEELINE_CLIENT_ID=your-client-id \
   -e BATON_BEELINE_CLIENT_SECRET=your-client-secret \
-  ghcr.io/conductorone/baton-beeline:latest -f "/out/sync.c1z"
-
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
+  public.ecr.aws/conductorone/baton-beeline:latest -f "/out/sync.c1z"
 ```
 
 ### From Source
 
 ```bash
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-beeline/cmd/baton-beeline@main
 
 baton-beeline
